@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Soal Pasar Modal</title>
+<style>
+:root{--red:#e63946;--gold:#f5c26b;--ink:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);overflow-x:hidden;background:#12060a}
+/* ---------- PARALLAX LATAR SAMURAI ---------- */
+#bg{position:fixed;inset:0;overflow:hidden;z-index:0}
+.layer{position:absolute;inset:-6%;will-change:transform;transition:transform .15s ease-out}
+.sky{background:linear-gradient(180deg,#12060a 0%,#3b0d1c 30%,#9c1d2e 62%,#f08a4b 100%)}
+.stars{background-image:radial-gradient(1.5px 1.5px at 30px 40px,#fff,transparent),radial-gradient(1px 1px at 120px 90px,#ffe3c8,transparent),radial-gradient(1.5px 1.5px at 200px 20px,#fff,transparent);background-size:240px 150px;opacity:.55;-webkit-mask-image:linear-gradient(#000 35%,transparent 65%);mask-image:linear-gradient(#000 35%,transparent 65%)}
+.sun{inset:auto;top:14%;left:50%;margin-left:-130px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb27a,#e63946 70%);box-shadow:0 0 120px 50px rgba(255,90,60,.4)}
+.cloud{inset:auto;height:22px;border-radius:30px;background:rgba(20,5,12,.45);filter:blur(5px)}
+.c1{top:26%;left:6%;width:280px}.c2{top:36%;right:4%;width:340px}.c3{top:46%;left:34%;width:240px}
+.mt{inset:auto;left:-5%;right:-5%;bottom:-2%}
+.m1{height:46%;background:#4a1020;clip-path:polygon(0 100%,0 58%,10% 36%,20% 55%,33% 20%,48% 58%,62% 28%,76% 52%,90% 24%,100% 50%,100% 100%);opacity:.85}
+.m2{height:34%;background:#2a0914;clip-path:polygon(0 100%,0 60%,14% 38%,28% 64%,44% 32%,58% 66%,74% 40%,88% 62%,100% 42%,100% 100%)}
+.m3{height:20%;background:#12050a;clip-path:polygon(0 100%,0 50%,12% 68%,28% 42%,42% 74%,58% 46%,72% 76%,86% 52%,100% 68%,100% 100%)}
+.torii{inset:auto;right:14%;bottom:17%;width:170px;height:160px}
+.samurai{inset:auto;left:16%;bottom:9%;width:90px;height:190px}
+.bamboo{inset:0 auto 0 0;width:16%;background:repeating-linear-gradient(90deg,transparent 0 14px,#08140d 14px 24px,transparent 24px 58px);-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent);opacity:.9}
+.bamboo.r{inset:0 0 0 auto;transform:scaleX(-1)}
+#fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+/* ---------- LIQUID GLASS ---------- */
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05));backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);-webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);border:1px solid rgba(255,255,255,.34);border-radius:28px;box-shadow:inset 0 1.5px 1px rgba(255,255,255,.65),inset 0 -12px 24px rgba(255,255,255,.06),inset 8px 0 18px rgba(230,57,70,.14),inset -8px 0 18px rgba(245,194,107,.12),0 20px 50px rgba(0,0,0,.5);overflow:hidden;isolation:isolate}
+.glass::before{content:"";position:absolute;width:140%;height:60%;top:-35%;left:-20%;background:radial-gradient(ellipse,rgba(255,255,255,.3),transparent 65%);transform:rotate(-8deg);z-index:-1;animation:sheen 7s ease-in-out infinite alternate}
+@keyframes sheen{to{transform:rotate(4deg) translateX(8%)}}
+/* ---------- JUDUL KACA CAIR ---------- */
+.plate{display:inline-block;padding:18px 26px 20px;border-radius:34px 18px 34px 18px;margin:6px 0 4px}
+.title{font-size:clamp(2rem,6.4vw,3.3rem);line-height:1.1;font-weight:900;letter-spacing:.5px;color:transparent;background:linear-gradient(115deg,rgba(255,255,255,.98),rgba(255,206,160,.5) 30%,rgba(255,255,255,.95) 50%,rgba(255,110,110,.5) 72%,rgba(255,255,255,.98));background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.2px rgba(255,255,255,.7);filter:drop-shadow(0 3px 0 rgba(255,255,255,.22)) drop-shadow(0 10px 22px rgba(230,57,70,.55));animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-260% 0}}
+.kanji{font-size:58px;line-height:1;color:var(--gold);font-weight:700;text-shadow:0 0 24px rgba(245,194,107,.6);animation:bob 3s ease-in-out infinite;display:inline-block}
+@keyframes bob{50%{transform:translateY(-8px)}}
+/* ---------- LAYOUT ---------- */
+#app{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.screen{display:none;width:100%;max-width:780px;padding:30px;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.95)}}
+.sub{opacity:.92;margin:10px 0 20px;line-height:1.6}
+.btn{cursor:pointer;border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:700;font-size:1.02rem;padding:13px 28px;border-radius:999px;background:linear-gradient(135deg,rgba(230,57,70,.75),rgba(150,30,50,.7));backdrop-filter:blur(10px);box-shadow:inset 0 2px 2px rgba(255,255,255,.55),0 10px 25px rgba(230,57,70,.4);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.btn:hover{transform:scale(1.06) translateY(-2px);box-shadow:inset 0 2px 2px rgba(255,255,255,.7),0 14px 34px rgba(245,194,107,.45)}
+.btn:active{transform:scale(.96)}
+.btn.sm{padding:8px 18px;font-size:.9rem;background:rgba(255,255,255,.15);box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+.btn.sm.act{background:linear-gradient(135deg,rgba(230,57,70,.75),rgba(150,30,50,.7))}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{padding:8px 14px;border-radius:999px;font-size:.9rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}
+.bar{height:11px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-bottom:20px;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red),#ff8a5b,var(--gold));transition:width .6s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 14px var(--red)}
+.q{font-size:1.14rem;line-height:1.55;margin-bottom:18px;font-weight:600}
+.q small{display:block;font-weight:400;opacity:.92;margin-top:6px;font-size:.97rem}
+.opts{display:grid;gap:11px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer;color:#fff;font-size:1rem;padding:13px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05));backdrop-filter:blur(8px);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.3,1.6,.5,1),border-radius .4s}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5)}
+.opt:hover:not(.lock){transform:translateX(8px) scale(1.015);border-radius:30px 18px 30px 18px}
+.opt.ok{background:linear-gradient(135deg,rgba(74,222,128,.7),rgba(245,194,107,.45));border-color:#d9f99d;animation:jelly .6s}
+.opt.no{background:linear-gradient(135deg,rgba(230,57,70,.75),rgba(120,20,40,.55));border-color:#fecaca;animation:shake .5s}
+.opt.lock{cursor:default}.opt.dim{opacity:.5}
+@keyframes jelly{30%{transform:scale(1.05,.95)}60%{transform:scale(.97,1.03)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#fb{display:none;margin-top:18px;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);line-height:1.55;animation:pop .5s}
+#fb .t{font-size:1.15rem;font-weight:800;margin-bottom:4px;color:var(--gold)}
+#fb .ex{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.3);font-size:.95rem}
+#fb .btn{margin-top:14px}
+.big{font-size:clamp(4rem,16vw,7rem);font-weight:900;line-height:1.1;background:linear-gradient(135deg,#fff,#ffd9a8,#ff8a7a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(230,57,70,.6))}
+.center{text-align:center}
+#rv{margin-top:22px;text-align:left}
+.rh2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.rh2 h3{font-size:1.2rem;color:var(--gold)}
+.ri{padding:14px 16px;border-radius:18px;margin-bottom:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-left:5px solid #4ade80;line-height:1.5;font-size:.95rem}
+.ri.b{border-left-color:var(--red)}
+.ri .hd{font-weight:800;margin-bottom:4px}.ri.g .hd{color:#86efac}.ri.b .hd{color:#fca5a5}
+.ri .ra{opacity:.95;margin-top:3px}.ri .re{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.3)}
+#mute{position:fixed;top:14px;right:14px;z-index:5;min-width:74px;height:42px;border-radius:999px;padding:0 16px;font-size:.9rem;font-weight:700;cursor:pointer;color:#fff}
+.spark{position:fixed;z-index:6;pointer-events:none;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#fff,var(--gold));box-shadow:0 0 10px var(--gold);animation:fly 1s ease-out forwards}
+.spark.w{background:radial-gradient(circle,#fff,#9aa5b8);box-shadow:0 0 8px #9aa5b8}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.slash{position:fixed;z-index:7;pointer-events:none;height:3px;width:240px;margin-left:-120px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 18px 4px rgba(255,255,255,.8);transform:rotate(-24deg) scaleX(0);animation:sl .5s ease-out forwards}
+@keyframes sl{40%{transform:rotate(-24deg) scaleX(1);opacity:1}100%{transform:rotate(-24deg) scaleX(1.2);opacity:0}}
+@media(max-width:520px){.screen{padding:20px}.q{font-size:1rem}.sun{width:190px;height:190px;margin-left:-95px}}
+</style>
+</head>
+<body>
+<div id="bg">
+  <div class="layer sky" data-d="0"></div>
+  <div class="layer stars" data-d="2"></div>
+  <div class="layer sun" data-d="6"></div>
+  <div class="layer cloud c1" data-d="10"></div><div class="layer cloud c2" data-d="14"></div><div class="layer cloud c3" data-d="9"></div>
+  <div class="layer mt m1" data-d="14"></div><div class="layer mt m2" data-d="24"></div>
+  <div class="layer torii" data-d="30"><svg viewBox="0 0 150 140" width="100%" height="100%"><path d="M-6 20 Q75 0 156 20 L150 32 L0 32Z" fill="#6e0a14"/><rect x="12" y="38" width="126" height="9" fill="#6e0a14"/><rect x="24" y="30" width="13" height="110" fill="#6e0a14"/><rect x="113" y="30" width="13" height="110" fill="#6e0a14"/></svg></div>
+  <div class="layer mt m3" data-d="38"></div>
+  <div class="layer samurai" data-d="46"><svg viewBox="0 0 80 160" width="100%" height="100%" fill="#0a0307"><path d="M6 42 L40 14 L74 42 Q40 36 6 42Z"/><circle cx="40" cy="50" r="8"/><path d="M24 60 Q40 54 56 60 L64 118 L16 118Z"/><path d="M20 118 L38 118 L36 160 L24 160Z M42 118 L60 118 L58 160 L46 160Z"/><path d="M52 66 L56 64 L78 132 L74 134Z"/></svg></div>
+  <div class="layer bamboo" data-d="54"></div><div class="layer bamboo r" data-d="54"></div>
+</div>
+<canvas id="fx"></canvas>
+<button id="mute" class="glass">Musik: On</button>
+
+<div id="app">
+  <section id="s-start" class="screen glass on">
+    <div class="kanji">侍</div><br>
+    <div class="plate glass"><h1 class="title">Kuis Soal<br>Pasar Modal</h1></div>
+    <p class="sub">Siapkan katana ilmumu. Jawab <b>40 soal</b> tentang Pasar Modal. Setiap jawaban benar bernilai <b>2,5 poin</b>, jadi jika semua benar nilaimu tepat <b>100</b>. Jawaban benar akan diapresiasi, jawaban salah akan diberi semangat, dan setiap soal dilengkapi penjelasan.</p>
+    <div class="stats"><span class="chip">40 soal</span><span class="chip">2,5 poin per soal</span><span class="chip">Ada pembahasan lengkap</span></div>
+    <p style="margin-top:24px"><button class="btn" id="go">Mulai Latihan</button></p>
+  </section>
+
+  <section id="s-quiz" class="screen glass">
+    <div class="top"><span id="no">Soal 1/40</span><span id="sc">Poin 0</span></div>
+    <div class="bar"><i id="pb"></i></div>
+    <div class="q" id="q"></div>
+    <div class="opts" id="opts"></div>
+    <div id="fb"><div class="t" id="fbt"></div><div id="fbm"></div><div class="ex" id="fbe"></div><button class="btn" id="next">Lanjut</button></div>
+  </section>
+
+  <section id="s-end" class="screen glass center">
+    <div class="kanji" id="em">勝</div>
+    <h2 class="title" id="rank" style="font-size:clamp(1.8rem,5vw,2.6rem)">Hasil Akhir</h2>
+    <div class="big" id="final">0</div>
+    <p class="sub" id="msg"></p>
+    <div class="stats" style="justify-content:center"><span class="chip" id="cb"></span><span class="chip" id="cs"></span></div>
+    <div id="rv">
+      <div class="rh2"><h3>Pembahasan Jawaban</h3><div><button class="btn sm act" id="fa">Semua</button> <button class="btn sm" id="fw">Hanya yang salah</button></div></div>
+      <div id="rl"></div>
+    </div>
+    <p style="margin-top:20px"><button class="btn" id="again">Ulangi Kuis</button></p>
+  </section>
+</div>
+
+<script>
+/* [soal, [opsi], index benar, penjelasan] */
+const Q=[
+["Bukti kepemilikan suatu perusahaan atas modal yang disetor seseorang disebut ....",["waran","saham","obligasi","bukti right","reksa dana"],1,"Saham adalah surat bukti penyertaan atau kepemilikan modal seseorang pada suatu perusahaan. Obligasi justru bukti utang, bukan kepemilikan."],
+["Surat berharga yang diperdagangkan di bursa efek ditunjukkan oleh nomor ....<small>1) Sertifikat Bank Indonesia 2) Saham 3) Deposito berjangka 4) Obligasi 5) Sukuk</small>",["1), 2), dan 3)","1), 2), dan 4)","2), 3), dan 4)","2), 4), dan 5)","3), 4), dan 5)"],3,"Saham, obligasi, dan sukuk adalah efek yang diperdagangkan di bursa. SBI dan deposito berjangka termasuk instrumen pasar uang."],
+["Salah satu lembaga yang berperan dalam kelancaran perdagangan di pasar modal adalah perusahaan efek/broker. Perusahaan efek memiliki peran ....",["menyelenggarakan dan menyediakan sistem dan sarana perdagangan efek","melakukan kliring dan penjaminan transaksi pada bursa","mengawasi jalannya perdagangan di pasar modal","memeringkat dan mengawasi kinerja emiten","memperdagangkan efek dari emiten"],4,"Perusahaan efek bertindak sebagai perantara perdagangan efek, yaitu pialang, penjamin emisi, dan manajer investasi. Penyedia sistem dan sarana adalah tugas bursa efek, sedangkan kliring dan penjaminan adalah tugas lembaga kliring."],
+["Manfaat pasar modal bagi emiten ditunjukkan oleh nomor ....<small>1) Sebagai sarana investasi 2) Meningkatkan kapasitas produksi 3) Sumber pembiayaan jangka panjang 4) Meningkatkan pendapatan dari sektor pajak 5) Mengurangi ketergantungan pembiayaan dari bank</small>",["1), 2), dan 3)","1), 3), dan 5)","2), 3), dan 5)","2), 4), dan 5)","3), 4), dan 5)"],2,"Bagi emiten, pasar modal menjadi sumber dana jangka panjang, menambah kapasitas produksi, dan mengurangi ketergantungan pada bank. Nomor 1 adalah manfaat bagi investor, nomor 4 manfaat bagi pemerintah."],
+["Lembaga berikut menjadi penunjang kegiatan di pasar modal, <b>kecuali</b> ....",["biro administrasi efek","perseroan terbatas","pemeringkat efek","wali amanat","kustodian"],1,"Perseroan terbatas adalah bentuk badan usaha, bukan lembaga penunjang. Lembaga penunjang pasar modal antara lain BAE, pemeringkat efek, wali amanat, dan kustodian."],
+["Perhatikan mekanisme transaksi produk bursa efek.<small>1) Dealer menghubungi petugas di bursa untuk menjual saham. 2) Pemilik modal ketika melakukan transaksi menghubungi broker. 3) Investor menanamkan modalnya di pasar modal. 4) Broker meneruskan perintah yang diinginkan para dealer di perusahaan investasi. 5) Broker memberikan keuntungan kepada pemilik modal.</small>Pembelian di bursa efek terdapat pada pernyataan nomor ....",["1), 2), dan 3)","1), 2), dan 4)","2), 3), dan 4)","2), 4), dan 5)","3), 4), dan 5)"],2,"Alur pembelian: investor menanamkan modal (3), menghubungi broker (2), lalu broker meneruskan perintah ke dealer (4). Nomor 1 dan 5 berkaitan dengan penjualan dan pembagian keuntungan."],
+["Selain memperoleh kupon, pemegang obligasi memperoleh <i>capital gain</i>. <i>Capital gain</i> diperoleh pemegang obligasi ketika ....",["bunga pada obligasi lebih rendah dari pada BI rate","obligasi dijual dengan harga sama dengan nilai nominal","obligasi dijual dengan harga lebih tinggi dari nilai nominal","obligasi dijual dengan harga lebih rendah dari nilai nominal","menerima bunga secara rutin selama masa berlaku obligasi"],2,"Capital gain adalah selisih keuntungan saat efek dijual dengan harga lebih tinggi daripada harga beli atau nilai nominalnya. Bunga rutin disebut kupon."],
+["Pak Candra karyawan perusahaan otomotif berniat berinvestasi di pasar modal, tetapi memiliki kesibukan yang padat sehingga tidak mampu menganalisis perkembangan efek setiap saat. Instrumen investasi yang cocok bagi Pak Candra adalah ....",["waran","saham","obligasi","derivatif","reksa dana"],4,"Reksa dana dikelola oleh manajer investasi profesional, sehingga cocok bagi investor yang tidak punya waktu menganalisis efek setiap saat."],
+["Salah satu aspek yang menyangkut analisis kondisi keuangan suatu perusahaan sebelum investor membeli saham merupakan cakupan analisis ....",["teknikal","finansial","situasional","prospektus","fundamental"],4,"Analisis fundamental menilai kondisi keuangan, kinerja, dan prospek perusahaan. Analisis teknikal hanya melihat grafik pergerakan harga."],
+["Pak Shomad, guru di pondok pesantren, memilih investasi dalam bentuk obligasi tanpa riba atau berprinsip syariah. Obligasi yang dapat dipilih Pak Shomad adalah ....",["sukuk","obligasi rekap","surat utang negara","obligasi ritel Indonesia","surat perbendaharaan negara"],0,"Sukuk adalah obligasi syariah yang berbasis aset dan bagi hasil, bukan bunga, sehingga bebas riba."],
+["Tingkat suku bunga pada bank umum dapat memengaruhi nilai obligasi. Pada saat tingkat suku bunga turun, nilai obligasi akan ....",["naik","tetap","turun","stabil","berfluktuasi"],0,"Harga obligasi berbanding terbalik dengan suku bunga. Saat suku bunga turun, kupon obligasi menjadi lebih menarik sehingga nilainya naik."],
+["Badan usaha yang dapat mengeluarkan dan menawarkan efek kepada investor pada pasar modal adalah ....",["emiten","Bank Indonesia","perseroan terbatas","perusahaan sekuritas","Otoritas Jasa Keuangan (OJK)"],0,"Emiten adalah pihak yang menerbitkan dan menawarkan efeknya kepada masyarakat melalui penawaran umum."],
+["Ciri-ciri pasar perdagangan pada pasar modal:<small>1) Harga saham tetap. 2) Hanya untuk pembelian saham. 3) Harga saham dapat berfluktuasi. 4) Jangka waktu tidak terbatas. 5) Jangka waktu terbatas.</small>Berdasarkan data di atas, yang merupakan ciri-ciri pasar perdana ditunjukkan oleh nomor ....",["1), 2), dan 3)","1), 2), dan 4)","1), 2), dan 5)","2), 3), dan 4)","3), 4), dan 5)"],2,"Di pasar perdana harga saham tetap (harga penawaran), investor hanya bisa membeli, dan masa penawarannya terbatas. Harga berfluktuasi dan waktu tidak terbatas adalah ciri pasar sekunder."],
+["Asep menanamkan sebagian dananya pada efek PT Manunggal Jaya, Tbk. Keuntungan yang diperoleh Asep berupa <i>capital gain</i> dan dividen. Keuntungan ini diperoleh Asep karena memiliki ....",["waran","saham","obligasi","derivatif","bukti right"],1,"Pemegang saham memperoleh dividen dari laba perusahaan dan capital gain dari kenaikan harga. Pemegang obligasi memperoleh kupon."],
+["Selain investasi dalam bentuk saham, pada pasar modal juga dapat dilakukan investasi dalam bentuk obligasi. Keunggulan investasi dalam bentuk obligasi dibandingkan dengan saham adalah ....",["harga obligasi dapat ditentukan investor","obligasi mudah diperjualbelikan di bursa efek","bunga obligasi lebih besar daripada dividen saham","mempunyai prioritas utama dalam pengembalian obligasi","kupon obligasi bergantung pada laba yang diperoleh perusahaan"],3,"Pemegang obligasi berstatus kreditur sehingga haknya didahulukan daripada pemegang saham, misalnya saat perusahaan dilikuidasi. Kupon obligasi juga tetap, tidak bergantung pada laba."],
+["Pasar modal memiliki manfaat yang besar bagi pelaku dunia usaha dan pemerintah sebagai regulator kebijakan ekonomi. Manfaat pasar modal bagi pemerintah adalah ....",["sebagai wadah pengalokasian dana yang menguntungkan","menjadikan manajemen perusahaan lebih profesional","sebagai sumber pembiayaan jangka panjang","meningkatkan jumlah penerimaan pajak","meningkatkan kapasitas produksi"],3,"Perusahaan yang berkembang dan investor yang untung membayar pajak, sehingga penerimaan pajak pemerintah meningkat. Pilihan lain adalah manfaat bagi investor atau emiten."],
+["Perhatikan pernyataan berikut!<small>1) Membantu emiten dalam rangka emisi. 2) Membuat laporan tahunan untuk emiten. 3) Menyimpan dan mengalihkan hak atas saham investor.</small>Dalam perdagangan efek, pernyataan tersebut merupakan tugas ....",["broker","wali amanat","bank kustodian","pemeringkat efek","biro administrasi efek (BAE)"],4,"BAE mengurus administrasi efek emiten: membantu emisi, membuat laporan, serta mencatat dan mengalihkan hak atas saham investor."],
+["Jenis indeks di BEI: 1) Indeks IHSG – menggunakan semua saham tercatat sebagai komponen; 2) Indeks individual – keseluruhan saham tiap sektor ekonomi; 3) Indeks harga saham – gambaran kondisi sosial, politik, ekonomi, kepercayaan dan keamanan; 4) Indeks LQ-45 – 45 saham pilihan likuiditas tinggi; 5) Jakarta Islamic Index – tiga puluh saham yang memenuhi syariat.<small>Pasangan yang sesuai terdapat pada nomor ....</small>",["1), 2), dan 3)","1), 3), dan 5)","1), 4), dan 5)","2), 3), dan 4)","3), 4), dan 5)"],2,"IHSG memakai seluruh saham tercatat, LQ-45 berisi 45 saham likuid pilihan, dan JII berisi 30 saham syariah. Nomor 2 keliru karena deskripsinya milik indeks sektoral, bukan indeks individual."],
+["Berikut ini <b>bukan</b> manfaat pasar modal, yaitu ....",["memperoleh bunga yang tinggi","melakukan ekspansi perusahaan","meningkatkan produktivitas perusahaan","memperoleh modal selain dari sektor perbankan","memberi kesempatan bagi masyarakat umum untuk melakukan investasi"],0,"Pasar modal tidak menjanjikan bunga tinggi yang pasti. Keuntungan investor berupa dividen dan capital gain yang tetap mengandung risiko."],
+["Taufik membeli saham PT Setiabudi, Tbk. sebanyak 12 lot dengan harga Rp1.200,00 per lembar saham. Sebulan kemudian harga turun menjadi Rp1.000,00, lalu Taufik menjual semua sahamnya. Kerugian yang dialami Taufik sebesar ....<small>(1 lot = 500 lembar)</small>",["Rp7.200.000,00","Rp6.000.000,00","Rp1.200.000,00","Rp1.100.000,00","Rp1.000.000,00"],2,"12 lot x 500 = 6.000 lembar. Rugi per lembar = 1.200 - 1.000 = Rp200. Total rugi = 6.000 x 200 = Rp1.200.000."],
+["Untuk menunjang kegiatan di Bursa Efek Indonesia dibutuhkan lembaga penunjang dan profesi penunjang pasar modal. Salah satu jenis lembaga penunjang pasar modal adalah ....",["investor","akuntan","kustodian","wali amanat","manajer investasi"],2,"Kustodian termasuk lembaga penunjang pasar modal. Investor adalah pelaku pasar, sedangkan akuntan termasuk profesi penunjang."],
+["Sebagai bentuk kepemilikan suatu perusahaan, investor akan menerima surat bukti penyertaan modal. Selanjutnya, perusahaan akan memberikan dividen kepada investor dalam jumlah tetap. Hal tersebut merupakan ciri-ciri ....",["obligasi dengan jaminan","sertifikat deposito","obligasi konversi","saham preferen","saham biasa"],3,"Saham preferen memberi dividen dalam jumlah tetap dan didahulukan dibanding saham biasa, sedangkan dividen saham biasa bergantung pada laba."],
+["PT Komputama Persada <i>go public</i>. Saat IPO harga satu lembar saham Rp2.000,00. Karena permintaan meningkat, pada perdagangan pasar sekunder harga naik menjadi Rp2.500,00 per lembar. Selisih harga tersebut dinamakan ....",["dividen","agio saham","<i>capital gain</i>","<i>capital loss</i>","disagio saham"],2,"Selisih keuntungan akibat harga jual lebih tinggi dari harga beli (2.500 - 2.000 = Rp500) disebut capital gain."],
+["Peran bank umum dalam perdagangan efek di pasar modal sebagai ....",["penerbit efek","penjamin emisi","penyandang dana","perantara perdagangan efek","penjual efek secara langsung"],2,"Bank umum berperan menyediakan dana, misalnya melalui pembiayaan, bagi pihak yang bertransaksi di pasar modal. Fungsi perantara dilakukan perusahaan efek."],
+["Keuntungan investor obligasi dapat berupa kupon dan <i>capital gain</i>. Besar <i>capital gain</i> yang diterima investor atas kepemilikan obligasi tergantung pada ....",["tingkat pajak yang dibayarkan pemegang saham","permintaan dan penawaran saham di bursa efek","tingkat pertumbuhan ekonomi suatu negara","laba perusahaan penunjang efek","tingkat suku bunga"],4,"Harga obligasi bergerak berlawanan dengan suku bunga, sehingga besar capital gain obligasi sangat bergantung pada tingkat suku bunga."],
+["Manfaat pasar modal bagi investor ditunjukkan oleh pernyataan nomor ....<small>1) Dapat menanam modal di beberapa perusahaan secara bersama-sama. 2) Diperoleh dana yang lebih besar. 3) Jika ada kenaikan harga saham pemegangnya akan mendapatkan <i>capital gain</i>. 4) Menjadi salah satu pendorong kemajuan pembangunan. 5) Dalam keadaan untung maupun rugi pemegang obligasi tetap memperoleh bunga/kupon.</small>",["1), 2), dan 3)","1), 2), dan 4)","1), 3), dan 5)","2), 4), dan 5)","3), 4), dan 5)"],2,"Bagi investor: bisa menanam modal di banyak perusahaan sekaligus (1), memperoleh capital gain (3), dan kupon obligasi tetap (5). Nomor 2 manfaat bagi emiten, nomor 4 bagi pemerintah."],
+["Tidak semua bentuk usaha dapat menerbitkan saham. Bentuk perusahaan yang dapat menerbitkan saham di bursa efek adalah ...",["persekutuan komanditer (CV)","perusahaan perorangan","perusahaan daerah","perseroan terbatas","perusahaan umum"],3,"Hanya perseroan terbatas (PT) yang modalnya terbagi atas saham, sehingga hanya PT yang dapat menerbitkan saham di bursa."],
+["Tindakan yang dilakukan perusahaan yang telah <i>go public</i> untuk memperoleh dana di bursa efek adalah ....",["menambah jumlah mitra perusahaan efek","menawarkan efek atau surat berharga","mendorong masuknya investasi asing","meningkatkan transaksi jual beli efek","membeli efek yang diperdagangkan"],1,"Perusahaan go public memperoleh dana dengan menawarkan efek (saham atau obligasi) kepada masyarakat."],
+["Hartono mempunyai dana lebih dan berniat melakukan investasi di pasar modal. Jika ingin membeli salah satu instrumen di pasar modal, Hartono harus menghubungi pihak ....",["wali amanat","bank kustodian","manajer investasi","perusahaan <i>broker</i>","lembaga kliring dan penjamin"],3,"Investor tidak bisa membeli efek langsung di bursa. Pembelian dilakukan lewat perusahaan broker (perusahaan efek) sebagai perantara."],
+["Salah satu lembaga penunjang pasar modal adalah bank kustodian. Bank kustodian berperan ....",["menjual saham dan obligasi","memberikan jasa penitipan efek","membuat laporan keuangan emiten","memberikan pendapat mengenai hukum","memeringkat emiten yang terdaftar dalam bursa efek"],1,"Bank kustodian menyimpan efek dan harta lain milik nasabah, serta mengurus penyelesaian transaksi dan hak-hak yang melekat pada efek tersebut."],
+["Investasi dapat dilakukan dengan membeli saham di pasar modal. Pernyataan yang tepat mengenai konsep investasi adalah ....",["investasi dilakukan oleh masyarakat ekonomi menengah ke atas","investasi riil lebih menguntungkan daripada investasi keuangan","investasi hanya dapat dilakukan di pasar modal","setiap investasi memiliki risiko tertentu","investasi selalu menguntungkan"],3,"Setiap investasi mengandung risiko, baik riil maupun keuangan. Tidak ada investasi yang pasti untung, dan investasi tidak hanya dilakukan di pasar modal."],
+["Efek yang telah dicatat di bursa efek dapat diperjualbelikan antarinvestor. Kegiatan perdagangan efek antarinvestor terjadi di pasar ....",["tunai","uang","modal","perdana","sekunder"],4,"Pasar sekunder adalah tempat efek yang sudah tercatat diperjualbelikan antarinvestor."],
+["Tempat emiten memperdagangkan saham dan surat berharga lainnya kepada masyarakat yang dikenal dengan istilah IPO dinamakan pasar ....",["uang","modal","sekunder","perdana","valuta asing"],3,"IPO (Initial Public Offering) adalah penawaran perdana emiten kepada masyarakat, yang terjadi di pasar perdana."],
+["Penentuan jenis instrumen yang akan dibeli di pasar modal ditentukan oleh ....<small>1) Jumlah dana. 2) Tingkat risiko. 3) Tujuan berinvestasi. 4) Nama pialang/broker. 5) Jaminan yang diberikan.</small>",["1), 2), dan 3)","1), 3), dan 4)","2), 3), dan 4)","2), 4), dan 5)","3), 4), dan 5)"],0,"Memilih instrumen bergantung pada jumlah dana yang dimiliki, tingkat risiko yang sanggup ditanggung, dan tujuan berinvestasi. Nama broker tidak memengaruhi jenis instrumen."],
+["Indeks harga saham yang terdapat di bursa efek dapat memberikan informasi mengenai ....",["pergerakan nilai dividen","perkembangan bunga obligasi","proses tawar-menawar harga di bursa","perusahaan aktif yang terdaftar di bursa","pergerakan dan perkembangan kinerja seluruh emiten"],4,"Indeks harga saham menggambarkan arah pergerakan harga saham dan perkembangan kinerja emiten secara keseluruhan."],
+["Salah satu faktor yang ditekankan dalam analisis taktikal ketika berinvestasi di pasar modal adalah ....",["prospektus","media massa","<i>initial public offering</i>","akta pendirian perusahaan","perusahaan penjamin efek"],1,"Analisis taktikal berorientasi jangka pendek dan menekankan informasi pasar terkini seperti berita di media massa. Prospektus lebih berkaitan dengan analisis fundamental."],
+["Perdagangan efek pada pasar perdana dalam pasar saham terjadi antara ....",["broker dan emiten","broker dan pialang","investor dan broker","investor dan emiten","pialang dengan emiten"],3,"Di pasar perdana, investor membeli efek langsung dari emiten untuk pertama kalinya (melalui penjamin emisi). Transaksi antarinvestor terjadi di pasar sekunder."],
+["Sanusi memiliki 20 lot saham PT Sentosa Raya, Tbk. dari <i>Initial Public Offering</i> (IPO). Jika Sanusi berniat menjual kembali sahamnya, penjualan kepada investor lain dapat dilakukan di pasar ....",["uang","modal","primer","perdana","sekunder"],4,"Saham hasil IPO yang dijual kembali kepada investor lain diperdagangkan di pasar sekunder."],
+["Ketika krisis keuangan global tahun 2008, IHSG mengalami penurunan nilai cukup tajam. Hal ini terjadi karena ....",["banyak investor asal Indonesia berinvestasi di pasar modal luar negeri","banyak investor asing yang menarik investasinya di Bursa Efek Indonesia","tidak ada emiten baru yang terdaftar di Bursa Efek Indonesia","investasi di Bursa Efek Indonesia kurang menguntungkan","harga saham di Indonesia terlalu mahal"],1,"Saat krisis global, investor asing menarik dananya (menjual saham) dari BEI, sehingga harga saham turun dan IHSG anjlok."],
+["Andi mempunyai dana lebih dan berniat berinvestasi di pasar modal. Andi mencari informasi mengenai kinerja perusahaan yang menerbitkan saham melalui ....",["prospektus","media massa","<i>initial public offering</i>","akta pendirian perusahaan","perusahaan penjamin efek"],0,"Prospektus memuat informasi lengkap tentang emiten dan efek yang ditawarkan, termasuk kinerja keuangannya."]
+];
+const PTS=2.5,AL="ABCDE";
+const PRAISE=[["Tebasan tepat sasaran!","Jawabanmu benar. Ketajaman ilmumu layak seorang samurai."],["Luar biasa!","Benar sekali. Pertahankan fokus dan disiplinmu."],["Bushido sejati!","Jawaban tepat. Terus asah pedang pengetahuanmu."],["Hebat sekali!","Kamu menguasai materi ini dengan baik."],["Kemenangan satu ronde!","Benar. Kamu mendapat 2,5 poin."]];
+const CHEER=[["Jangan menyerah.","Samurai sejati bangkit setiap kali jatuh. Pelajari penjelasannya dan lanjutkan."],["Tetap semangat.","Kesalahan adalah bagian dari latihan. Soal berikutnya pasti bisa."],["Terus berlatih.","Setiap luka latihan membuatmu lebih kuat. Ayo lanjut."],["Kamu pasti bisa.","Tidak apa-apa salah kali ini. Ingat jawabannya dan balas di soal berikutnya."],["Bangkit dan lanjutkan.","Pedang yang baik ditempa berkali-kali. Teruslah belajar."]];
+const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>(Number.isInteger(n)?String(n):n.toFixed(1)).replace(".",",");
+let i=0,ok=0,locked=false,ans=[];
+
+/* ===== MUSIK: skala Jepang (hirajoshi), koto, taiko, shakuhachi ===== */
+let AC,master,muted=false,timer,step=0,nextT=0,mi=3;
+const mf=m=>440*Math.pow(2,(m-69)/12),HI=[62,64,65,69,70,74,76,77,81,82];
+function pluck(f,t,v){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type="sawtooth";o.frequency.value=f;fl.type="lowpass";fl.frequency.setValueAtTime(3600,t);fl.frequency.exponentialRampToValueAtTime(450,t+.55);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+1.3)}
+function taiko(t,v){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.28);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g);g.connect(master);o.start(t);o.stop(t+.75)}
+function flute(f,t,d){const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type="sine";o.frequency.value=f;l.frequency.value=5.2;lg.gain.value=f*.012;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.8);g.gain.linearRampToValueAtTime(.05,t+d-1);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(master);o.start(t);l.start(t);o.stop(t+d+.1);l.stop(t+d+.1)}
+function drone(f,t,d){const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+1);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.1)}
+function swish(t,v){const n=AC.sampleRate*.3,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let j=0;j<n;j++)d[j]=(Math.random()*2-1)*Math.sin(Math.PI*j/n);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type="bandpass";f.Q.value=1.2;f.frequency.setValueAtTime(1200,t);f.frequency.exponentialRampToValueAtTime(6500,t+.28);g.gain.value=v;s.connect(f);f.connect(g);g.connect(master);s.start(t)}
+function sched(){const s=.38;while(nextT<AC.currentTime+.6){const bar=Math.floor(step/16),k=step%16;
+ if(k==0){taiko(nextT,.75);drone(mf(38),nextT,6.4);if(bar%2==0)flute(mf(pick([62,65,69,70,74])),nextT+.2,5.5)}
+ if(k==8)taiko(nextT,.35);if(k==12||k==14)taiko(nextT,.16);
+ if(k%2==0&&Math.random()<.65){mi=Math.max(0,Math.min(HI.length-1,mi+pick([-2,-1,-1,1,1,2])));pluck(mf(HI[mi]),nextT,.15)}
+ nextT+=s;step++}}
+function startMusic(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.6;master.connect(AC.destination)}AC.resume();nextT=AC.currentTime+.1;clearInterval(timer);timer=setInterval(sched,100)}
+function sfx(good){if(!AC||muted)return;const t=AC.currentTime;if(good){swish(t,.35);[74,77,81,86].forEach((n,j)=>pluck(mf(n),t+.18+j*.07,.2))}else{taiko(t,.7);pluck(mf(57),t+.15,.22);pluck(mf(53),t+.4,.2)}}
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"Musik: Off":"Musik: On";if(AC)master.gain.value=muted?0:.6};
+
+/* ===== EFEK ===== */
+function burst(el,w){const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;for(let j=0;j<16;j++){const s=document.createElement("span");s.className="spark"+(w?" w":"");s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--x",(Math.random()*320-160)+"px");s.style.setProperty("--y",(Math.random()*-240-10)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}}
+function slash(el){const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="slash";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top+r.height/2)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),600)}
+
+/* ===== KUIS ===== */
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");scrollTo(0,0)}
+function render(){locked=false;const d=Q[i];$("no").textContent=`Soal ${i+1}/${Q.length}`;$("sc").textContent="Poin "+fmt(ok*PTS);$("pb").style.width=(i/Q.length*100)+"%";$("q").innerHTML=d[0];$("fb").style.display="none";
+ const box=$("opts");box.innerHTML="";d[1].forEach((t,j)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<b>${AL[j]}</b><span>${t}</span>`;b.onclick=()=>answer(j,b);box.appendChild(b)})}
+function answer(j,b){if(locked)return;locked=true;ans[i]=j;const d=Q[i],good=j===d[2];
+ [...$("opts").children].forEach((x,k)=>{x.classList.add("lock");if(k===d[2])x.classList.add("ok");else if(k!==j)x.classList.add("dim")});
+ if(good){ok++;const p=pick(PRAISE);$("fbt").textContent=p[0];$("fbm").textContent=p[1]+" (+2,5 poin)";burst(b,false);slash(b)}
+ else{b.classList.add("no");const c=pick(CHEER);$("fbt").textContent=c[0];$("fbm").innerHTML=c[1]+`<br>Jawaban yang benar: <b>${AL[d[2]]}. ${d[1][d[2]]}</b>`;burst(b,true)}
+ $("fbe").innerHTML="<b>Penjelasan:</b> "+d[3];$("fb").style.display="block";sfx(good);$("sc").textContent="Poin "+fmt(ok*PTS);
+ $("next").textContent=i==Q.length-1?"Lihat Hasil":"Lanjut";$("fb").scrollIntoView({behavior:"smooth",block:"nearest"})}
+$("next").onclick=()=>{i++;i<Q.length?render():finish()};
+const strip=h=>h.replace(/<small>[\s\S]*?<\/small>/g,"");
+function review(only){$("fa").classList.toggle("act",!only);$("fw").classList.toggle("act",only);
+ $("rl").innerHTML=Q.map((d,k)=>{const good=ans[k]===d[2];if(only&&good)return"";
+  return `<div class="ri ${good?"g":"b"}"><div class="hd">Soal ${k+1} - ${good?"Benar":"Salah"}</div><div>${strip(d[0])}</div><div class="ra">Jawabanmu: <b>${AL[ans[k]]}. ${d[1][ans[k]]}</b></div>${good?"":`<div class="ra">Jawaban benar: <b>${AL[d[2]]}. ${d[1][d[2]]}</b></div>`}<div class="re"><b>Penjelasan:</b> ${d[3]}</div></div>`}).join("")||"<p class='sub'>Tidak ada jawaban salah. Sempurna!</p>"}
+$("fa").onclick=()=>review(false);$("fw").onclick=()=>review(true);
+function finish(){const sc=ok*PTS;show("s-end");$("final").textContent=fmt(sc);$("cb").textContent=ok+" benar";$("cs").textContent=(Q.length-ok)+" salah";
+ let r,m,e;if(sc==100){r="Samurai Legendaris";m="Nilai sempurna 100. Pedang ilmumu tak tertandingi di pasar modal.";e="将"}else if(sc>=80){r="Samurai Utama";m="Hasil yang sangat baik. Sedikit lagi menuju nilai sempurna, tinjau pembahasan di bawah.";e="武"}else if(sc>=60){r="Samurai Muda";m="Sudah baik. Pelajari pembahasan soal yang salah agar tebasanmu makin tajam.";e="士"}else{r="Murid Dojo";m="Jangan menyerah. Baca pembahasan di bawah, lalu ulangi kuis dan kamu akan jauh lebih kuat.";e="学"}
+ $("rank").textContent=r;$("msg").textContent=m;$("em").textContent=e;review(false);burst($("final"),false);sfx(true)}
+function reset(){i=0;ok=0;ans=[];show("s-quiz");render()}
+$("go").onclick=()=>{startMusic();reset()};$("again").onclick=reset;
+
+/* ===== PARALLAX ===== */
+const L=[...document.querySelectorAll(".layer")];let mx=0,my=0,sy=0;
+function par(){L.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate3d(${-mx*d}px,${-my*d*.6-sy*d*.03}px,0)`})}
+addEventListener("mousemove",e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;par()});
+addEventListener("scroll",()=>{sy=scrollY;par()});
+addEventListener("deviceorientation",e=>{if(e.gamma==null)return;mx=Math.max(-1,Math.min(1,e.gamma/30));my=Math.max(-1,Math.min(1,(e.beta-45)/30));par()});
+
+/* ===== PARTIKEL BARA API (naik perlahan) ===== */
+const cv=$("fx"),cx=cv.getContext("2d");function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
+const P=Array.from({length:55},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.2,v:.3+Math.random()*.9,w:Math.random()*6}));
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.6+mx*.4;if(p.y<-10){p.y=cv.height+10;p.x=Math.random()*cv.width}
+ const a=.35+.4*Math.abs(Math.sin(p.w*1.5));cx.beginPath();cx.fillStyle=`rgba(255,${150+Math.floor(p.r*30)},80,${a})`;cx.shadowColor="rgba(255,120,60,.9)";cx.shadowBlur=8;cx.arc(p.x,p.y,p.r,0,7);cx.fill()});requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
